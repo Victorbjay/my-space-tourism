@@ -36,62 +36,67 @@ body {
   color: hsl(var(--clr-light));
   background-color: hsl(var(--clr-dark));
   line-height: 1.6;
-  min-height: 100vh;
-
-  /* Set background images based on the body's class */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: bottom center;
+  /* min-height: 100vh; */
 }
 
-body.home {
+.app-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  /* Set background images  */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+body.home .app-container {
   background-image: url(/assets/home/background-home-mobile.jpg);
 }
 
-body.destination {
+body.destination .app-container {
   background-image: url(/assets/destination/background-destination-mobile.jpg);
 }
 
-body.crew {
+body.crew .app-container {
   background-image: url(/assets/crew/background-crew-mobile.jpg);
 }
 
-body.technology {
+body.technology .app-container {
   background-image: url(/assets/technology/background-technology-mobile.jpg);
 }
 
 @media (min-width: 35em) {
-  body.home {
+  body.home .app-container {
     background-image: url(/assets/home/background-home-tablet.jpg);
   }
 
-  body.destination {
+  body.destination .app-container {
     background-image: url(/assets/destination/background-destination-tablet.jpg);
   }
 
-  body.crew {
+  body.crew .app-container {
     background-image: url(/assets/crew/background-crew-tablet.jpg);
   }
 
-  body.technology {
+  body.technology .app-container {
     background-image: url(/assets/technology/background-technology-tablet.jpg);
   }
 }
 
 @media (min-width: 45em) {
-  body.home {
+  body.home .app-container {
     background-image: url(/assets/home/background-home-desktop.jpg);
   }
 
-  body.destination {
+  body.destination .app-container {
     background-image: url(/assets/destination/background-destination-desktop.jpg);
   }
 
-  body.crew {
+  body.crew .app-container {
     background-image: url(/assets/crew/background-crew-desktop.jpg);
   }
 
-  body.technology {
+  body.technology .app-container {
     background-image: url(/assets/technology/background-technology-desktop.jpg);
   }
 }

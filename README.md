@@ -57,7 +57,7 @@ Users should be able to:
 ### Links
 
 - **Solution URL:** [GitHub](https://www.github.com/victorbjay)
-- **Live:** [website](https://.com)
+- **Live:** [website](https://my-space-tourism-bice.vercel.app/)
 
 ## My process
 
