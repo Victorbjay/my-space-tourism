@@ -1,0 +1,167 @@
+/* --- BASE STYLES (MOBILE-FIRST) --- */
+
+.grid-container--crew {
+  padding-inline: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.numbered-title {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.crew-content-grid {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.crew-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* On mobile, this entire block comes AFTER the image */
+  order: 2;
+}
+
+/* The image container */
+.crew-image-container {
+  /* On mobile, the image comes FIRST */
+  order: 1;
+  margin-top: 2rem;
+  border-bottom: 1px solid hsl(var(--clr-white) / .1);
+}
+
+.crew-image {
+  max-height: 220px;
+  margin-inline: auto;
+}
+
+.crew-details {
+  order: 1;
+  margin-top: 2rem;
+}
+
+.dot-indicators {
+  order: 2;
+  /* The dots come last, at the bottom of the page */
+  justify-content: center;
+  margin-block: 2rem;
+}
+
+.crew-role {
+  color: hsl(var(--clr-white) / .5);
+  font-weight: 400;
+}
+
+.crew-bio {
+  max-width: 45ch;
+  margin-inline: auto;
+  margin-top: 1rem;
+}
+
+.dot-indicators>* {
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  padding: .5em;
+  background-color: hsl(var(--clr-white) / .25);
+}
+
+.dot-indicators>*:hover,
+.dot-indicators>*:focus {
+  background-color: hsl(var(--clr-white) / .5);
+}
+
+.dot-indicators>[aria-selected="true"] {
+  background-color: hsl(var(--clr-white) / 1);
+}
+
+
+/* --- TABLET STYLES --- */
+@media (min-width: 35em) {
+  .numbered-title {
+    text-align: left;
+    margin-left: 2rem;
+  }
+
+  .crew-content-grid {
+    padding-bottom: 0;
+  }
+
+  .crew-details-wrapper {
+    order: 1;
+    /* On tablet, the text/dots block comes first */
+  }
+
+  .crew-image-container {
+    order: 2;
+    /* On tablet, the image comes second */
+    margin-top: 2.5rem;
+    border-bottom: none;
+  }
+
+  .crew-image {
+    max-height: 530px;
+  }
+
+  /* On tablet, dots still come after details */
+  .crew-details {
+    order: 1;
+    margin-top: 3.75rem;
+  }
+
+  .dot-indicators {
+    order: 2;
+  }
+}
+
+/* --- DESKTOP STYLES --- */
+@media (min-width: 45em) {
+  .grid-container--crew {
+    padding-left: 4rem;
+    padding-bottom: 0;
+    align-items: end;
+  }
+
+  .numbered-title {
+    margin-left: 0;
+  }
+
+  .crew-content-grid {
+    flex-direction: row;
+    text-align: left;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .crew-details-wrapper {
+    flex-basis: 60%;
+    order: 1;
+  }
+
+  .crew-image-container {
+    flex-basis: 40%;
+    order: 2;
+  }
+
+  .crew-image {
+    max-height: 70vh;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .crew-details {
+    margin-top: 0;
+  }
+
+  .crew-bio {
+    margin-inline: 0;
+    color: hsl(var(--clr-white) / .5);
+  }
+
+  .dot-indicators {
+    justify-content: flex-start;
+    margin-bottom: 4.5rem;
+  }
+}

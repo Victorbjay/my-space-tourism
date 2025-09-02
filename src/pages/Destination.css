@@ -1,0 +1,118 @@
+/* --- BASE STYLES (MOBILE-FIRST) --- */
+
+.grid-container--destination {
+  padding-inline: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.numbered-title {
+  font-family: var(--ff-sans-cond);
+  font-size: var(--fs-500);
+  text-transform: uppercase;
+  letter-spacing: 4.72px;
+  text-align: center;
+  margin-block: 1.5rem;
+}
+
+.numbered-title span {
+  margin-right: .5em;
+  font-weight: 700;
+  color: hsl(var(--clr-white) / .25);
+}
+
+.destination-image {
+  width: 60%;
+  max-width: 445px;
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+}
+
+.tab-list {
+  justify-content: center;
+}
+
+.text-content {
+  text-align: center;
+}
+
+.destination-info h2 {
+  font-weight: 400;
+}
+
+.destination-meta {
+  border-top: 1px solid hsl(var(--clr-white) / .1);
+  padding-top: 2rem;
+  margin-top: 2rem;
+}
+
+/* NEW: This rule creates the side-by-side layout on mobile */
+.meta-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  /* Stacks by default */
+  gap: 2rem;
+}
+
+.destination-meta p {
+  font-size: 1.75rem;
+}
+
+/* --- TABLET STYLES --- */
+@media (min-width: 35em) {
+  .numbered-title {
+    text-align: left;
+    margin-left: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .destination-image {
+    width: 300px;
+    margin-block: 3.75rem;
+  }
+
+  /* On tablet and up, the meta items are side-by-side */
+  .meta-grid {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+
+/* --- DESKTOP STYLES --- */
+@media (min-width: 45em) {
+  .grid-container--destination {
+    padding-left: 4rem;
+  }
+
+  .numbered-title {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .destination-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8rem;
+  }
+
+  .text-content {
+    text-align: left;
+  }
+
+  .tab-list {
+    justify-content: flex-start;
+    gap: 1.8rem;
+  }
+
+  .meta-grid {
+    justify-content: flex-start;
+    gap: 5rem;
+  }
+
+  .light {
+    font-weight: 300;
+    letter-spacing: 1.6px;
+    color: hsl(var(--clr-white));
+  }
+}
