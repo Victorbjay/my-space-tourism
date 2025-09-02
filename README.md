@@ -27,32 +27,22 @@ Users should be able to:
 
 ### Screenshot
 
-### Screenshot
-
-**Desktop View**
-
-<img src="./screenshots/desktop-view.png" alt="Desktop design of the space tourism website">
-
-<br>
-
-<details>
-  <summary><strong>Click to expand: Tablet & Mobile Views</strong></summary>
-  <br>
-  <table>
-    <thead>
-      <tr>
-        <th align="center">Tablet View (768px)</th>
-        <th align="center">Mobile View (375px)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><img src="./screenshots/tablet-view.png" alt="Tablet design of the space tourism website"></td>
-        <td><img src="./screenshots/mobile-view.png" alt="Mobile design of the space tourism website"></td>
-      </tr>
-    </tbody>
-  </table>
-</details>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Desktop View</th>
+      <th align="center">Tablet View</th>
+      <th align-="center">Mobile View</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="https://raw.githubusercontent.com/Victorbjay/my-space-tourism/main/public/screenshots/desktop-view.png" alt="Desktop design of the space tourism website"></td>
+      <td><img src="https://raw.githubusercontent.com/Victorbjay/my-space-tourism/main/public/screenshots/tablet-view.png" alt="Tablet design of the space tourism website"></td>
+      <td><img src="https://raw.githubusercontent.com/Victorbjay/my-space-tourism/main/public/screenshots/mobile-view.png" alt="Mobile design of the space tourism website"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Links
 
