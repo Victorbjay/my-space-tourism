@@ -1,60 +1,31 @@
 /* --- BASE STYLES (MOBILE-FIRST) --- */
 
-/* On mobile, align items to the center */
-.grid-container--home {
-  place-items: center;
+/* On mobile, use Flexbox to space content vertically */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Pushes text to top, button to bottom */
+  align-items: center;
   text-align: center;
-  padding-top: 6rem;
-  gap: 1.6rem;
-  /* Add space between text and button */
-}
-
-/* --- TABLET STYLES --- */
-@media (min-width: 35em) {
-  .grid-container--home {
-    padding-bottom: 6rem;
-  }
-}
-
-/* --- DESKTOP STYLES --- */
-@media (min-width: 45em) {
-  .grid-container--home {
-    grid-template-columns: 1fr 1fr;
-    text-align: left;
-    align-items: end;
-    /* Align items to the bottom of the grid area */
-    padding-bottom: max(6rem, 20vh);
-    /* Ensure space at the bottom */
-    padding-top: 6rem;
-  }
-
-  /* Place the first child (text content) in the first column */
-  .grid-container--home>*:first-child {
-    grid-column: 1;
-    justify-self: start;
-    /* Align this item to the start of its column */
-  }
-
-  /* Place the second child (button) in the second column */
-  .grid-container--home>*:last-child {
-    grid-column: 2;
-    justify-self: end;
-    /* Align this item to the end of its column */
-  }
+  padding: 2rem 1.5rem 2rem;
+  /* Add padding */
+  min-height: calc(100vh - 88px);
+  /* Fill available height */
 }
 
 .large-button {
-  font-size: 2rem;
+  --button-size: 150px;
   position: relative;
   z-index: 1;
   display: inline-grid;
   place-items: center;
-  padding: 0 2em;
+  margin-bottom: 8rem;
   border-radius: 50%;
   aspect-ratio: 1;
   text-decoration: none;
-
-  /* These colors are defined in index.css */
+  width: var(--button-size);
+  font-size: 1.25rem;
   color: hsl(var(--clr-dark));
   background-color: hsl(var(--clr-white));
 }
@@ -75,4 +46,46 @@
 .large-button:focus::after {
   opacity: 1;
   transform: scale(1.5);
+}
+
+/* --- TABLET STYLES --- */
+@media (min-width: 35em) {
+  .home-container {
+    padding-bottom: 6rem;
+    padding-top: 10rem;
+    justify-content: space-between;
+  }
+
+  .large-button {
+    --button-size: 242px;
+    font-size: 2rem;
+  }
+}
+
+/* --- DESKTOP STYLES --- */
+@media (min-width: 45em) {
+
+  /* Switch back to Grid for the two-column desktop layout */
+  .home-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+    align-items: end;
+    padding-bottom: max(6rem, 20vh);
+    padding-top: 6rem;
+    max-width: 1110px;
+    margin-inline: auto;
+  }
+
+  .home-container>div:first-child {
+    justify-self: start;
+  }
+
+  .home-container>div:last-child {
+    justify-self: end;
+  }
+
+  .large-button {
+    --button-size: 274px;
+  }
 }

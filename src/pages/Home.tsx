@@ -13,8 +13,7 @@ function Home() {
   }, []);
 
   return (
-    // Added 'container' class for width constraints and 'grid' for layout
-    <main id="main" className="grid container grid-container--home">
+    <main id="main" className="home-container">
       <div>
         <h1 className="text-light fs-500 ff-sans-cond uppercase letter-spacing-1 fw-regular">
           So, you want to travel to

@@ -12,10 +12,11 @@
   letter-spacing: 4.72px;
   text-align: center;
   margin-block: 1.5rem;
+  justify-self: center;
 }
 
 .numbered-title span {
-  margin-right: .5em;
+  margin-right: .4em;
   font-weight: 700;
   color: hsl(var(--clr-white) / .25);
 }
@@ -61,6 +62,7 @@
 /* --- TABLET STYLES --- */
 @media (min-width: 35em) {
   .numbered-title {
+    justify-self: start;
     text-align: left;
     margin-left: 2rem;
     margin-top: 2.5rem;

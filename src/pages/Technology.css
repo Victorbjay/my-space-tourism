@@ -8,6 +8,7 @@
 .numbered-title {
   text-align: center;
   margin: 1.5rem 0;
+  justify-self: center;
 }
 
 .tech-image-container {
@@ -66,6 +67,7 @@
   .numbered-title {
     text-align: left;
     margin-left: 2rem;
+    justify-self: start;
   }
 
   .tech-image-container {
