@@ -1,33 +1,60 @@
-/* --- BASE STYLES (MOBILE-FIRST) --- */
-
-/* On mobile, use Flexbox to space content vertically */
 .home-container {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* Pushes text to top, button to bottom */
   align-items: center;
   text-align: center;
-  padding: 2rem 1.5rem 2rem;
-  /* Add padding */
+  padding: 6rem 1.5rem 2rem;
   min-height: calc(100vh - 88px);
-  /* Fill available height */
+}
+
+.home-content {
+  max-width: 450px;
+}
+
+.home-intro-text {
+  font-family: var(--ff-sans-cond);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2.7px;
+  color: var(--clr-light);
+  font-weight: 400;
+}
+
+.home-main-heading {
+  display: block;
+  font-family: var(--ff-serif);
+  font-size: 80px;
+  color: var(--clr-white);
+  line-height: 1.25;
+}
+
+.home-body-text {
+  font-family: var(--ff-sans-normal);
+  font-size: 0.9375rem;
+  color: var(--clr-light);
+  line-height: 1.67;
+  max-width: 44ch;
+  margin-inline: auto;
 }
 
 .large-button {
-  --button-size: 150px;
+  --button-size: 144px;
   position: relative;
-  z-index: 1;
   display: inline-grid;
   place-items: center;
   margin-bottom: 8rem;
-  border-radius: 50%;
+  border-radius: 999px;
   aspect-ratio: 1;
   text-decoration: none;
   width: var(--button-size);
+  font-family: var(--ff-serif);
   font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
   color: hsl(var(--clr-dark));
   background-color: hsl(var(--clr-white));
+  z-index: 1;
 }
 
 .large-button::after {
@@ -48,29 +75,39 @@
   transform: scale(1.5);
 }
 
-/* --- TABLET STYLES --- */
 @media (min-width: 35em) {
   .home-container {
     padding-bottom: 6rem;
     padding-top: 10rem;
-    justify-content: space-between;
+  }
+
+  .home-intro-text {
+    font-size: 1.25rem;
+    letter-spacing: 3.38px;
+  }
+
+  .home-main-heading {
+    font-size: 150px;
+  }
+
+  .home-body-text {
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
   .large-button {
     --button-size: 242px;
     font-size: 2rem;
+    letter-spacing: 2px;
   }
 }
 
 /* --- DESKTOP STYLES --- */
 @media (min-width: 45em) {
-
-  /* Switch back to Grid for the two-column desktop layout */
   .home-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     text-align: left;
-    align-items: end;
     padding-bottom: max(6rem, 20vh);
     padding-top: 6rem;
     max-width: 1110px;
@@ -79,13 +116,31 @@
 
   .home-container>div:first-child {
     justify-self: start;
+    align-self: end;
   }
 
   .home-container>div:last-child {
     justify-self: end;
+    align-self: end;
+    /* This keeps the button at the bottom */
+  }
+
+  .home-intro-text {
+    font-size: 1.75rem;
+    letter-spacing: 4.72px;
+  }
+
+  .home-body-text {
+    font-size: 1.125rem;
+    line-height: 1.78;
+    margin-inline: 0;
   }
 
   .large-button {
     --button-size: 274px;
+    /* THIS IS THE KNOB TO TURN */
+    /* Add a positive margin-bottom to move it DOWN */
+    /* Add a negative margin-bottom to move it UP */
+    margin-bottom: 0;
   }
 }

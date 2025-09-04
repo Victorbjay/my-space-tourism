@@ -5,7 +5,6 @@ import { destinations } from "../data";
 function Destination() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Set the body class for the background image
   useEffect(() => {
     document.body.classList.add("destination");
     return () => {
@@ -45,24 +44,19 @@ function Destination() {
           </div>
 
           <article className="destination-info">
-            <h2 className="fs-800 uppercase ff-serif">
-              {currentDestination.name}
-            </h2>
-            <p>{currentDestination.description}</p>
-
+            <h2 className="destination-name">{currentDestination.name}</h2>
+            <p className="destination-description">
+              {currentDestination.description}
+            </p>
             <div className="destination-meta">
               <div className="meta-grid">
                 <div>
-                  <h3 className="text-light fs-200 uppercase light">
-                    Avg. distance
-                  </h3>
-                  <p className="ff-serif">{currentDestination.distance}</p>
+                  <h3 className="meta-heading">Avg. distance</h3>
+                  <p className="meta-body">{currentDestination.distance}</p>
                 </div>
                 <div>
-                  <h3 className="text-light fs-200 uppercase">
-                    <span className="light">Est. travel time</span>
-                  </h3>
-                  <p className="ff-serif">{currentDestination.travel}</p>
+                  <h3 className="meta-heading">Est. travel time</h3>
+                  <p className="meta-body">{currentDestination.travel}</p>
                 </div>
               </div>
             </div>

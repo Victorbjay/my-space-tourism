@@ -24,10 +24,8 @@ function Crew() {
         <div className="crew-details-wrapper">
           <article className="crew-details">
             <header>
-              <h2 className="fs-600 ff-serif crew-role">
-                {currentMember.role}
-              </h2>
-              <p className="fs-700 ff-serif">{currentMember.name}</p>
+              <h2 className="crew-role">{currentMember.role}</h2>
+              <p className="crew-name">{currentMember.name}</p>
             </header>
             <p className="crew-bio">{currentMember.bio}</p>
           </article>

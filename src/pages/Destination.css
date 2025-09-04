@@ -1,5 +1,4 @@
 /* --- BASE STYLES (MOBILE-FIRST) --- */
-
 .grid-container--destination {
   padding-inline: 1.5rem;
   padding-bottom: 3rem;
@@ -7,16 +6,16 @@
 
 .numbered-title {
   font-family: var(--ff-sans-cond);
-  font-size: var(--fs-500);
+  font-size: 1rem;
+  /* mobile text-preset-6 */
   text-transform: uppercase;
-  letter-spacing: 4.72px;
-  text-align: center;
-  margin-block: 1.5rem;
+  letter-spacing: 2.7px;
   justify-self: center;
+  margin-block: 1.5rem;
 }
 
 .numbered-title span {
-  margin-right: .4em;
+  margin-right: .5em;
   font-weight: 700;
   color: hsl(var(--clr-white) / .25);
 }
@@ -36,8 +35,24 @@
   text-align: center;
 }
 
-.destination-info h2 {
+.destination-name {
+  font-family: var(--ff-serif);
+  font-size: 3.5rem;
+  /* mobile text-preset-3 */
+  text-transform: uppercase;
+  color: hsl(var(--clr-white));
   font-weight: 400;
+  line-height: 1.15;
+}
+
+.destination-description {
+  font-family: var(--ff-sans-normal);
+  font-size: 0.9375rem;
+  /* mobile text-preset-9 */
+  color: var(--clr-light);
+  line-height: 1.6;
+  max-width: 50ch;
+  margin-inline: auto;
 }
 
 .destination-meta {
@@ -46,26 +61,34 @@
   margin-top: 2rem;
 }
 
-/* NEW: This rule creates the side-by-side layout on mobile */
 .meta-grid {
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  /* Stacks by default */
+  flex-direction: column;
   gap: 2rem;
 }
 
-.destination-meta p {
+.meta-heading {
+  font-family: var(--ff-sans-cond);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--clr-light);
+  letter-spacing: 2.35px;
+}
+
+.meta-body {
+  font-family: var(--ff-serif);
   font-size: 1.75rem;
+  text-transform: uppercase;
+  color: hsl(var(--clr-white));
 }
 
 /* --- TABLET STYLES --- */
 @media (min-width: 35em) {
   .numbered-title {
     justify-self: start;
-    text-align: left;
     margin-left: 2rem;
     margin-top: 2.5rem;
+    font-size: 1.25rem;
   }
 
   .destination-image {
@@ -73,10 +96,17 @@
     margin-block: 3.75rem;
   }
 
-  /* On tablet and up, the meta items are side-by-side */
   .meta-grid {
     flex-direction: row;
     justify-content: space-evenly;
+  }
+
+  .destination-name {
+    font-size: 5rem;
+  }
+
+  .destination-description {
+    font-size: 1rem;
   }
 }
 
@@ -84,11 +114,12 @@
 @media (min-width: 45em) {
   .grid-container--destination {
     padding-left: 4rem;
+    text-align: left;
   }
 
   .numbered-title {
     margin-left: 0;
-    text-align: left;
+    font-size: 1.75rem;
   }
 
   .destination-content-grid {
@@ -98,23 +129,22 @@
     gap: 8rem;
   }
 
-  .text-content {
+  .text-content,
+  .tab-list,
+  .meta-grid {
+    justify-content: flex-start;
     text-align: left;
   }
 
-  .tab-list {
-    justify-content: flex-start;
-    gap: 1.8rem;
-  }
-
   .meta-grid {
-    justify-content: flex-start;
     gap: 5rem;
   }
 
-  .light {
-    font-weight: 300;
-    letter-spacing: 1.6px;
-    color: hsl(var(--clr-white));
+  .destination-name {
+    font-size: 6.25rem;
+  }
+
+  .destination-description {
+    margin-inline: 0;
   }
 }
