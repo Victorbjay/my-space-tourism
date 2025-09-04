@@ -1,52 +1,51 @@
-/* --- BASE STYLES (MOBILE-FIRST) --- */
-
+/* --- BASE STYLES (DESKTOP-FIRST ) --- */
 .grid-container--crew {
-  padding-inline: 1.5rem;
-  padding-bottom: 3rem;
+  padding-left: max(6rem, 10vw);
+  padding-bottom: 0;
+  align-items: end;
 }
 
 .numbered-title {
-  text-align: center;
-  margin: 1.5rem 0;
-  justify-self: center;
+  margin-left: 0;
 }
 
 .crew-content-grid {
   display: flex;
-  flex-direction: column;
-  text-align: center;
+  flex-direction: row;
+  text-align: left;
+  gap: 2rem;
+  align-items: end;
 }
 
 .crew-details-wrapper {
+  flex-basis: 60%;
+  order: 1;
   display: flex;
   flex-direction: column;
-  /* On mobile, this entire block comes AFTER the image */
-  order: 2;
+  justify-content: flex-end;
+  padding-bottom: 5rem;
+  min-height: 60vh;
 }
 
-/* The image container */
 .crew-image-container {
-  /* On mobile, the image comes FIRST */
-  order: 1;
-  margin-top: 2rem;
-  border-bottom: 1px solid hsl(var(--clr-white) / .1);
+  flex-basis: 40%;
+  order: 2;
+  align-self: end;
 }
 
 .crew-image {
-  max-height: 220px;
+  max-height: 70vh;
+  width: auto;
   margin-inline: auto;
 }
 
 .crew-details {
-  order: 1;
-  margin-top: 2rem;
+  margin-top: 0;
 }
 
-.dot-indicators {
-  order: 2;
-  /* The dots come last, at the bottom of the page */
-  justify-content: center;
-  margin-block: 2rem;
+.crew-bio {
+  margin-inline: 0;
+  max-width: 45ch;
 }
 
 .crew-role {
@@ -54,10 +53,9 @@
   font-weight: 400;
 }
 
-.crew-bio {
-  max-width: 45ch;
-  margin-inline: auto;
-  margin-top: 1rem;
+.dot-indicators {
+  justify-content: flex-start;
+  margin-top: 7.5rem;
 }
 
 .dot-indicators>* {
@@ -78,92 +76,64 @@
   background-color: hsl(var(--clr-white) / 1);
 }
 
-
-/* --- TABLET STYLES --- */
-@media (min-width: 35em) {
-  .numbered-title {
-    text-align: left;
-    margin-left: 2rem;
-    justify-self: start;
+/* --- TABLET & MOBILE OVERRIDE STYLES --- */
+@media (max-width: 45em) {
+  .grid-container--crew {
+    padding-inline: 1.5rem;
+    padding-bottom: 3rem;
+    align-items: initial;
   }
 
   .crew-content-grid {
-    padding-bottom: 0;
+    flex-direction: column;
+    text-align: center;
   }
 
+  .numbered-title {
+    text-align: center;
+    margin: 1.5rem 0;
+  }
+
+  /* MOBILE ORDERING */
   .crew-details-wrapper {
-    order: 1;
-    /* On tablet, the text/dots block comes first */
+    order: 2;
+    padding-bottom: 0;
+    min-height: auto;
   }
 
   .crew-image-container {
-    order: 2;
-    /* On tablet, the image comes second */
-    margin-top: 2.5rem;
-    border-bottom: none;
+    order: 1;
+    width: 100%;
+    height: 222px;
+    /* Set the frame height */
+    border-bottom: 1px solid hsl(var(--clr-white) / .1);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Align image to the top */
+    overflow: hidden;
+    /* Hide the rest of the image */
   }
 
   .crew-image {
-    max-height: 530px;
+    width: auto;
+    height: 110%;
+    max-height: none;
   }
 
-  /* On tablet, dots still come after details */
   .crew-details {
     order: 1;
-    margin-top: 3.75rem;
+    /* Details come first in the wrapper */
   }
 
   .dot-indicators {
     order: 2;
-  }
-}
-
-/* --- DESKTOP STYLES --- */
-@media (min-width: 45em) {
-  .grid-container--crew {
-    padding-left: 4rem;
-    padding-bottom: 0;
-    align-items: end;
-  }
-
-  .numbered-title {
-    margin-left: 0;
-  }
-
-  .crew-content-grid {
-    flex-direction: row;
-    text-align: left;
-    gap: 2rem;
-    align-items: end;
-  }
-
-  .crew-details-wrapper {
-    flex-basis: 60%;
-    order: 1;
-  }
-
-  .crew-image-container {
-    flex-basis: 40%;
-    order: 2;
-  }
-
-  .crew-image {
-    max-height: 70vh;
-    width: auto;
-    margin-inline: auto;
-  }
-
-  .crew-details {
-    margin-top: 0;
+    /* Dots come second */
+    justify-content: center;
+    margin-top: 2rem;
   }
 
   .crew-bio {
-    margin-inline: 0;
-    color: hsl(var(--clr-white) / .5);
-  }
-
-  .dot-indicators {
-    justify-content: flex-start;
-    margin-bottom: 4.5rem;
+    margin-inline: auto;
   }
 }
